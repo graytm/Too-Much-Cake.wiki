@@ -2,9 +2,42 @@ Our Too Much Cake game is split into several Verilog files that are responsible 
 
 **_Too_Much_Cake.v_**
 ***
-Too_Much_Cake is the top function for the game. The function of this Verilog file is bring together all of the different functions from the other files so that they can all work together seamlessly. Other than bringing together all of the other files, Too Much Cake also creates the colors that are used within the game and the border surrounding the game's screen. 
+Too_Much_Cake is the top function for the game. The function of this Verilog file is bring together all of the different functions from the other files so that they can work together seamlessly. Other than bringing together all of the other files, Too Much Cake also creates the colors that are used within the game and the border surrounding the game's screen. 
 
-**collision.v**
+**_clk_convert.v_**
+***
+The function of this file is to update the speed of both Guy and the cakes moving on the screen. It also converts the FPGA clock from 50mH to the 20mH from game. 
+
+**_Guy.v_**
+***
+The Guy verilog file sets the parameters for Guy's speed, direction, and size. To create the size of guy, the Guy file takes inputs from the xLength and yLength variables from the VGA controller file. Guy's speed is determined from a finite state machine, and his direction is taken from outputs given from button controls on the FPGA board. 
+
+**_Apple.v_**
+***
+
+
+**_Truck.v_**
+***
+
+
+**_Easy.v and Hard.v_**
+***
+Our files Easy and Hard were created to be two different difficulty levels that the player can choose from when playing. Easy and Hard both create the amount of cakes that are used for their level and take inputs from xLength and yLength to create the size of the cakes. For both Easy and Hard, we assigned the cakes to specific "trucks", which is the x position of the cake, that the cakes are shot from. We then randomly picked the y position of the cakes to create the spacing between the cakes. The main difference between the Easy level and the Hard level is the amount of cakes coming from each truck and the amount of trucks that have cake coming from them. 
+
+**_collision.v_**
 ***
 The function of the collision file is to determine the next state that the game should go to, the logic the game should follow if an apple or cake is hit, and determine if the player has won or lost. A finite state machine was used to determine how the game should change states and if else statements were used to determine what should happen next if an apple was hit. The if else statements take in outputs from the apple.v, easy.v, hard.v, and the border from the Too Much Cake file.
+
+**_Lab_4_1.v_**
+***
+This file was taken from the hexadecimal lab 4 that we created in class. The purpose of this file is to take the output of next state from the collision file and display a number that corresponds with the next state. For example, if the current state is for Guy to go to apple 1 and Guy retrieves apple 1 the hexadecimal screen will change from the number 1 to the number 2 to correspond with the second apple on the game screen. 
+
+**_VGA_Controller.v_**
+***
+The last file called out in the Too Much Cake game is the VGA controller. This file creates 4 porches, two which are horizontal and the other two are vertical. This file is responsible for creating and sending out outputs so that the VGA can run. The file contains the logic for xLength and yLength which are created as counters that go through the pixel to create what will be on the screen, it sets the area of pixels displayed, and sets the horizontal and vertical sync signals. Our module was borrowed from Cameron Burgess's frogger game. We slightly changed some of the variables name of his VGA file, but the core functions stayed the same. 
+
+
+
+
+
   
