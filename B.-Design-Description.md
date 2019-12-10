@@ -6,7 +6,7 @@ Too_Much_Cake is the top function for the game. The function of this Verilog fil
 
 ## **_clk_convert.v_**
 ***
-The function of this file is to update the speed of both Guy and the cakes moving on the screen. It also converts the FPGA clock from 50mH to the 20mH from game. 
+The function of this file is to update the speed of both Guy and the cakes moving on the screen. It also converts the FPGA clock which is 50mH to the 20mH from the game's VGA so that the signal can be read in properly. The update collect is used to make sure that the objects in the game(Guy, Cake, Trucks, and apple) have the same collect speed as the VGA board. 
 
 ## **_Guy.v_**
 ***
@@ -14,11 +14,12 @@ The Guy verilog file sets the parameters for Guy's speed, direction, and size. T
 
 ## **_Apple.v_ and Truck.v**
 ***
-Our files Apple and Truck were created to designate the position and size of our trucks and apples on the screen. To determine the size of the apples and trucks inputs from xLength and yLengths were used. 
+Our files Apple and Truck were created to designate the position and size of our trucks and apples on the screen. To determine the size of the apples and trucks inputs from xLength and yLengths were used. There are 5 apples and 15 trucks used throughout the game. There are 6 cakes in the 11 of the trucks, 3 trucks have 7 cakes, and one truck has 8 cakes. The trucks are correlated with the positions where the cakes comes out of. 
+The 5 apples contain numbers corresponding to their positions and the order that they should be collected. They take outputs from the collision file to determine if they have been hit.  
 
 ## **_text.v_**
 ***
-
+The text verilog controls all the text used in the game. It uses the inputs from xLength and yLength to create the numbers inside of the apples, the Easy and Hard text displayed at the top left screen for each level, the display of Nice when the player wins or Too Much Cake when the player loses. The numbers and letters where made in Pixel style block font and the scale from Cameron Burgess's words were used to create the correct sizing. 
 
 ## **_Easy.v and Hard.v_**
 ***
