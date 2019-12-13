@@ -29,7 +29,4 @@ This file was taken from the hexadecimal lab 4 that we created in class. The pur
 The last file called out in the Too Much Cake game is the VGA controller. This file creates 4 porches, two which are horizontal and the other two are vertical. This file is responsible for creating and sending out outputs so that the VGA can run. The file contains the logic for xLength and yLength which are created as counters that go through the pixel to create what will be on the screen, it sets the area of pixels displayed, and sets the horizontal and vertical sync signals. Our module was borrowed from Cameron Burgess's frogger game. We slightly changed some of the variables name of his VGA file, but the core functions stayed the same. 
 
 
-
-
-
-  
+ 
