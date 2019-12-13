@@ -4,7 +4,7 @@ One thing that we had discussed to possibly improve upon our game is to have the
 
 ## _**Apples disappear and appear when gathered**_
 
-Currently, all of our apples are numbered and appear on screen at the start of each mode. One idea for improvement was the instead of a counter, we just have one apple appearing on screen for the player to gather. Once the player obtains that apple, it would then disappear and an apple in a new and random location would then appear for the player to gather. Similar to our previous improvement idea, the aspect of randomization in location of apples would allow for many different gaming experiences.
+Currently, all of our apples are numbered and appear on screen at the start of each mode. One idea for improvement was instead of a counter, we just have one apple appearing on screen for the player to gather. Once the player obtains that apple, it would then disappear and an apple in a new and random location would then appear for the player to gather. Similar to our previous improvement idea, the aspect of randomization in location of apples would allow for many different gaming experiences.
 
 ## _**Implement a timer to track high-score**_
 
